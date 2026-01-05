@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "requests",
+      "original_version": "2.25.0",
+      "updated_version": "2.31.0",
+      "reason": "Update to a recent, maintained release that includes security fixes and Python 3.14 compatibility."
+    },
+    {
+      "id": 2,
+      "package": "pydantic",
+      "original_version": "1.8.2",
+      "updated_version": "2.12.5",
+      "reason": "Upgrade to a modern Pydantic 2.x release that provides prebuilt wheels for Python 3.14."
+    },
+    {
+      "id": 3,
+      "package": "python-dateutil",
+      "original_version": "2.8.1",
+      "updated_version": "2.8.2",
+      "reason": "Minor patch release with bug/security fixes."
+    },
+    {
+      "id": 4,
+      "package": "PyYAML",
+      "original_version": "5.3",
+      "updated_version": "6.0.1",
+      "reason": "Older PyYAML contains security fixes and deprecated APIs; upgrade to a release that provides a prebuilt wheel for Python 3.14."
+    },
+    {
+      "id": 5,
+      "package": "orjson",
+      "original_version": "3.3.0",
+      "updated_version": "3.11.5",
+      "reason": "Pin to a release that provides prebuilt wheels for Python 3.14 to avoid local Rust compilation."
+    },
+    {
+      "id": 6,
+      "package": "rich",
+      "original_version": "9.5.0",
+      "updated_version": "13.4.2",
+      "reason": "Bring UI/formatting library up-to-date and compatible with current Python versions."
+    },
+    {
+      "id": 7,
+      "package": "loguru",
+      "original_version": "0.5.3",
+      "updated_version": "0.7.0",
+      "reason": "Upgrade to receive bug fixes and compatibility updates."
+    },
+    {
+      "id": 8,
+      "package": "jsonschema",
+      "original_version": "3.2.0",
+      "updated_version": "4.19.0",
+      "reason": "Major improvements and security fixes; newer versions support modern Python."
+    },
+    {
+      "id": 9,
+      "package": "httpx",
+      "original_version": "0.18.0",
+      "updated_version": "0.25.2",
+      "reason": "Bump to a release that depends on `httpcore` 1.x with improved Python 3.14 compatibility."
+    },
+    {
+      "id": 10,
+      "package": "typing-extensions",
+      "original_version": "3.7.4",
+      "updated_version": "4.15.0",
+      "reason": "Bump typing-extensions to satisfy modern package requirements (pydantic) and ensure Python 3.14 compatibility."
+    }
+  ]
+}
