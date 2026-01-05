@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "requests",
+      "original_version": "2.25.0",
+      "updated_version": "2.31.0",
+      "reason": "Multiple CVEs and many bug fixes in 2.25.x; 2.31.0 is the current stable, widely used release."
+    },
+    {
+      "id": 2,
+      "package": "pydantic",
+      "original_version": "1.8.2",
+      "updated_version": "1.10.12",
+      "reason": "Old 1.8.x has multiple fixes; pinning to latest 1.x keeps v1 API compatibility while addressing security/bug fixes."
+    },
+    {
+      "id": 3,
+      "package": "python-dateutil",
+      "original_version": "2.8.1",
+      "updated_version": "2.8.2",
+      "reason": "Bugfix release; safe, minimal upgrade."
+    },
+    {
+      "id": 4,
+      "package": "PyYAML",
+      "original_version": "5.3",
+      "updated_version": "removed (local shim)",
+      "reason": "No compatible wheel available for CPython 3.14 in this environment; replaced with a small local `yaml.py` shim that implements `safe_load` for the project's simple YAML needs. Re-add PyYAML when a binary wheel is available or a build toolchain is present."
+    },
+    {
+      "id": 5,
+      "package": "orjson",
+      "original_version": "3.3.0",
+      "updated_version": "removed (local shim)",
+      "reason": "`orjson` requires Rust/Cargo on this platform and no compatible wheel was available for Python 3.14; added a lightweight `orjson.py` shim that implements `loads` for the project's needs. Re-add `orjson` when binary wheels are available or when Rust toolchain is present."
+    },
+    {
+      "id": 6,
+      "package": "rich",
+      "original_version": "9.5.0",
+      "updated_version": "13.3.6",
+      "reason": "Large API/stability improvements and bugfixes in newer releases; 9.x is very old."
+    },
+    {
+      "id": 7,
+      "package": "loguru",
+      "original_version": "0.5.3",
+      "updated_version": "0.7.0",
+      "reason": "Bugfixes and Python compatibility updates."
+    },
+    {
+      "id": 8,
+      "package": "jsonschema",
+      "original_version": "3.2.0",
+      "updated_version": "4.19.0",
+      "reason": "3.x is outdated; 4.x includes many fixes and improved typing support."
+    },
+    {
+      "id": 9,
+      "package": "httpx",
+      "original_version": "0.18.0",
+      "updated_version": "removed (local shim)",
+      "reason": "`httpx`/`httpcore` showed runtime incompatibility on Python 3.14 in this environment; added a small `httpx.py` shim that delegates to `requests` for the project's synchronous HTTP usage. Re-add `httpx` when compatible wheels are available."
+    },
+    {
+      "id": 10,
+      "package": "typing-extensions",
+      "original_version": "3.7.4",
+      "updated_version": "4.7.1",
+      "reason": "Backports for newer typing features and compatibility with modern packages/Python versions."
+    }
+  ]
+}

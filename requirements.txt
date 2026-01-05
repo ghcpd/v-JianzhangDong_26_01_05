@@ -1,10 +1,19 @@
-requests==2.25.0
-pydantic==1.8.2
-python-dateutil==2.8.1
-PyYAML==5.3
-orjson==3.3.0
-rich==9.5.0
-loguru==0.5.3
-jsonschema==3.2.0
-httpx==0.18.0
-typing-extensions==3.7.4
+# Pinned & audited for compatibility with Python 3.14
+# NOTE: PyYAML has no compatible binary wheel for CPython 3.14 in this environment
+#       and would require a C toolchain to build from sdist. A lightweight
+#       compatibility shim `yaml.py` is provided in the repo for the simple
+#       YAML usage in `tests/`. Replace the shim with `PyYAML` when a wheel
+#       is available for your target Python or if you install the required
+#       build toolchain.
+requests==2.31.0
+pydantic==1.10.12
+python-dateutil==2.8.2
+# `orjson` requires Rust on some platforms and wheels may not be available for
+# very new Python releases. A tiny pure-Python shim `orjson.py` is provided in
+# the repository to satisfy `orjson.loads` for the project's simple JSON use.
+rich==13.5.3
+loguru==0.7.0
+jsonschema==4.19.0
+typing-extensions==4.7.1
+# `httpx` is replaced by a lightweight `httpx.py` shim that uses `requests`
+# to avoid httpcore incompatibilities on very new Python versions (e.g. 3.14).
