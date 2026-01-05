@@ -1,0 +1,142 @@
+**Role & Objective**
+
+You are a dependency maintenance engineer. Analyze the provided requirements.txt, identify vulnerable or conflicting dependencies, generate a corrected version, and validate it through comprehensive testing until all tests pass.
+
+**Inputs & Context**
+
+- requirements.txt: The dependency file requiring analysis and updates
+- tests/ directory: Test scripts to validate the corrected environment
+- Current Python and pip versions: Must be detected to ensure compatibility
+
+**Step-by-Step Instructions**
+
+1. **Create Backup**
+   - Create requirements_backup.txt as a copy of the original requirements.txt before any modifications
+
+2. **Detect Environment**
+   - Check Python version (python --version)
+   - Check pip version (pip --version)
+   - Use these versions as the baseline for all compatibility decisions
+
+3. **Analyze and Update Dependencies**
+   - Identify deprecated, vulnerable, or insecure packages in requirements.txt
+   - For each package, determine the latest stable version compatible with the detected Python version
+   - Ensure all dependency constraints are mutually compatible
+   - If a package has no pinned version, assign a specific stable version
+   - Directly modify requirements.txt with corrected versions
+
+4. **Generate Report**
+   - Create report.json documenting each dependency issue
+   - For each issue, specify: package name, original version (empty string if not pinned), updated version, and reason
+   - Use this exact structure:
+     {
+       "issues": [
+         {
+           "id": 1,
+           "package": "package_name",
+           "original_version": "x.y.z",
+           "updated_version": "a.b.c",
+           "reason": "Description of why this update is necessary"
+         }
+       ]
+     }
+
+5. **Generate Environment Replication Scripts**
+   - Create Dockerfile for containerized setup
+   - Create setup.sh for Linux/macOS environment setup
+   - Create run_test.sh for Linux/macOS test execution
+   - Create run_test.bat for Windows test execution
+
+6. **Create Clean Virtual Environment**
+   - If .venv/ directory exists, delete it completely
+   - Create new .venv/ directory using detected Python version
+   - Install all dependencies from requirements.txt into .venv/
+   - Generate or update .gitignore to exclude .venv/
+
+7. **Validate Installation and Fix Failures**
+   - Install pytest in the virtual environment if not already present
+   - Ensure test files follow pytest naming conventions (test_*.py or *_test.py)
+   - Attempt to install all dependencies in requirements.txt
+   - If installation fails for any package due to compatibility issues:
+     a. Identify alternative compatible versions or replacement packages
+     b. Update requirements.txt with working versions
+     c. Update report.json to reflect actual versions installed
+     d. Retry installation until successful
+   - If code compatibility issues arise with updated dependencies:
+     a. Identify the source code files causing failures
+     b. Modify source code to work with the installed dependency versions
+     c. Use standard library alternatives if necessary (e.g., replace orjson with json, httpx with requests)
+     d. Ensure dataclass or alternative patterns work with the Python version
+
+8. **Generate Automated Test Script**
+   - Create auto_test.py that:
+     a. Uses the .venv/ environment to execute all test scripts in tests/ folder
+     b. Creates logs/ directory if it doesn't exist
+     c. Writes all test results to logs/test_run.log
+     d. Appends environment name, absolute path, and Python/pip versions to README.md
+
+9. **Execute Tests and Iterate Until Success**
+   - Run auto_test.py using the .venv/ Python interpreter
+   - Analyze test results in logs/test_run.log
+   - If tests fail:
+     a. Identify the root cause (dependency version, code incompatibility, missing package, etc.)
+     b. Apply necessary fixes to dependencies, source code, or test files
+     c. Re-run tests
+     d. Repeat until all tests pass
+   - Ensure final test execution shows all tests passing with no errors
+
+10. **Generate Comprehensive Documentation**
+    - Create README.md that includes:
+      a. Overview of all generated files and their purpose
+      b. Step-by-step setup instructions for the environment
+      c. How to run test scripts (run_test.sh for Linux/macOS, run_test.bat for Windows)
+      d. How to use auto_test.py for automatic environment detection and testing
+      e. How to check logs in logs/test_run.log
+      f. Environment details (name, absolute path, Python version, pip version)
+
+**Output Specification**
+
+Generated/Modified Files:
+- requirements_backup.txt: Backup of original requirements
+- requirements.txt: Updated with corrected, compatible, secure versions
+- report.json: Structured report of all dependency updates
+- Dockerfile: Container setup script
+- setup.sh: Linux/macOS environment setup
+- run_test.sh: Linux/macOS test runner
+- run_test.bat: Windows test runner
+- .venv/: Clean virtual environment with all dependencies installed
+- .gitignore: Updated to exclude .venv/ and build artifacts
+- auto_test.py: Automated testing script
+- logs/test_run.log: Complete test execution logs showing all tests passing
+- README.md: Comprehensive documentation with environment details appended
+
+**Constraints & Preferences**
+
+- Do NOT modify any existing project source files or directories except:
+  - requirements.txt and requirements_backup.txt may be modified
+  - Source code in app/ or similar directories may ONLY be modified if necessary to resolve compatibility issues with updated dependencies
+- All newly generated files (report.json, scripts, auto_test.py, logs/) may be created or updated
+- All dependency versions must be stable and production-ready
+- Prioritize security patches and vulnerability fixes
+- Maintain compatibility with detected Python version
+- If a package cannot be installed due to compilation requirements (e.g., Rust for orjson), find alternative compatible packages or use standard library equivalents
+- When dependency conflicts arise, iterate to find working version combinations
+- Test file naming must follow pytest conventions for automatic discovery
+
+**Quality Gates**
+
+The task is complete when ALL of the following are true:
+1. requirements_backup.txt exists as an exact copy of the original requirements.txt
+2. requirements.txt contains only stable, secure, compatible versions with all versions pinned
+3. report.json accurately documents all changes made
+4. All platform-specific scripts (Dockerfile, setup.sh, run_test.sh, run_test.bat) are created
+5. .venv/ directory exists with all dependencies successfully installed
+6. .gitignore includes .venv/
+7. auto_test.py exists and executes successfully
+8. logs/test_run.log exists and shows ALL tests PASSING with zero failures
+9. README.md exists with complete documentation and appended environment details
+10. No installation errors, import errors, or test failures remain
+
+**Final Instruction: Iterate Until All Tests Pass**
+
+After completing the initial setup, if tests fail, you MUST diagnose and fix ALL issues by updating dependencies, modifying incompatible code, or adjusting test configurations. Repeat the test execution cycle until logs/test_run.log demonstrates that every test passes successfully. Do not stop until the final test run shows 100% pass rate.
