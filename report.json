@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "requests",
+      "original_version": "2.25.0",
+      "updated_version": "2.32.3",
+      "reason": "Contains multiple security vulnerabilities (CVEs in URL parsing and HTTP handling)"
+    },
+    {
+      "id": 2,
+      "package": "pydantic",
+      "original_version": "1.8.2",
+      "updated_version": "2.12.5",
+      "reason": "Pydantic v1 is deprecated and unsupported; requires migration to v2 for Python 3.14 compatibility"
+    },
+    {
+      "id": 3,
+      "package": "python-dateutil",
+      "original_version": "2.8.1",
+      "updated_version": "2.8.2",
+      "reason": "Outdated version; update to latest stable release for Python 3.14 compatibility"
+    },
+    {
+      "id": 4,
+      "package": "PyYAML",
+      "original_version": "5.3",
+      "updated_version": "6.0.3",
+      "reason": "Contains CVE-2020-14343 arbitrary code execution vulnerability"
+    },
+    {
+      "id": 5,
+      "package": "orjson",
+      "original_version": "3.3.0",
+      "updated_version": "3.11.5",
+      "reason": "Very outdated version; update to latest for Python 3.14 support and bug fixes"
+    },
+    {
+      "id": 6,
+      "package": "rich",
+      "original_version": "9.5.0",
+      "updated_version": "13.7.0",
+      "reason": "Outdated version; update to latest stable for improved compatibility and features"
+    },
+    {
+      "id": 7,
+      "package": "loguru",
+      "original_version": "0.5.3",
+      "updated_version": "0.7.2",
+      "reason": "Outdated version; update for Python 3.14 compatibility and latest improvements"
+    },
+    {
+      "id": 8,
+      "package": "jsonschema",
+      "original_version": "3.2.0",
+      "updated_version": "4.21.1",
+      "reason": "Very outdated version; update to latest for Python 3.14 compatibility"
+    },
+    {
+      "id": 9,
+      "package": "httpx",
+      "original_version": "0.18.0",
+      "updated_version": "0.26.0",
+      "reason": "Very outdated version; update to latest for Python 3.14 compatibility"
+    },
+    {
+      "id": 10,
+      "package": "typing-extensions",
+      "original_version": "3.7.4",
+      "updated_version": "4.14.1",
+      "reason": "Very outdated version; update to latest for Python 3.14 compatibility and pydantic v2 requirements"
+    }
+  ]
+}
